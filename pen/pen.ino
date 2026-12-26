@@ -1,18 +1,26 @@
-#include <Adafruit_ILI9341.h>
+#include <Arduino.h>
 
-Adafruit_ILI9341 tft(1, 42, 41, 40, 2, 39);
+int pins[] = {1, 2, 42, 41, 40, 39, 21};
+const char* names[] = {"CS", "RESET", "DC", "MOSI", "SCK", "MISO", "T_CS"};
 
 void setup() {
   Serial.begin(115200);
-  tft.begin();
+  pinMode(4, INPUT_PULLDOWN);  // test pin
+  for (int p : pins) {
+    pinMode(p, OUTPUT);
+    digitalWrite(p, LOW);
+  }
 }
 
 void loop() {
-  Serial.print("ID: ");
-  for (int i = 1; i <= 3; i++) {
-    Serial.print(tft.readcommand8(0xD3, i), HEX);
-    Serial.print(" ");
+  String found = "";
+  for (int i = 0; i < 7; i++) {
+    digitalWrite(pins[i], HIGH);
+    delay(5);
+    if (digitalRead(4)) found += String(names[i]) + " (GPIO " + pins[i] + ") ";
+    digitalWrite(pins[i], LOW);
+    delay(5);
   }
-  Serial.println();
+  Serial.println(found == "" ? "nothing" : "OK: " + found);
   delay(1000);
 }
