@@ -5,8 +5,8 @@
 #include <Adafruit_ILI9341.h>
 #include <XPT2046_Touchscreen.h>
 
-Adafruit_ILI9341 tft(14, 11, 13);  // CS, DC, RESET
-XPT2046_Touchscreen ts(16);        // T_CS
+Adafruit_ILI9341 tft(1, 42, 2);  // CS, DC, RESET
+XPT2046_Touchscreen ts(21);      // T_CS
 WebServer server(80);
 const char* NAMES[] = {"SPRINT", "CALIBRATION", "SETTINGS"};
 int page = -1;
@@ -52,9 +52,7 @@ void finish() {
 }
 
 void setup() {
-  pinMode(6, OUTPUT);
-  digitalWrite(6, HIGH);      // motor off for now
-  SPI.begin(18, 17, 10, -1);  // SCK, MISO, MOSI
+  SPI.begin(40, 39, 41, -1);  // SCK, MISO, MOSI
   tft.begin();
   tft.setRotation(1);
   tft.setTextSize(3);
