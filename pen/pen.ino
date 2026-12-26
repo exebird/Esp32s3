@@ -1,6 +1,5 @@
 #include <Adafruit_ILI9341.h>
 
-// CS, DC, MOSI, SCK, RESET, MISO
 Adafruit_ILI9341 tft(1, 42, 41, 40, 2, 39);
 
 void setup() {
@@ -9,13 +8,11 @@ void setup() {
 }
 
 void loop() {
-  tft.fillScreen(ILI9341_RED);
-  Serial.println("RED");
-  delay(1000);
-  tft.fillScreen(ILI9341_GREEN);
-  Serial.println("GREEN");
-  delay(1000);
-  tft.fillScreen(ILI9341_BLUE);
-  Serial.println("BLUE");
+  Serial.print("ID: ");
+  for (int i = 1; i <= 3; i++) {
+    Serial.print(tft.readcommand8(0xD3, i), HEX);
+    Serial.print(" ");
+  }
+  Serial.println();
   delay(1000);
 }
