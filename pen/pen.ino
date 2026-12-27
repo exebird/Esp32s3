@@ -5,7 +5,7 @@ Adafruit_ILI9341 tft(1, 47, 41, 40, 2, 39);
 
 void setup() {
   Serial.begin(115200);
-  tft.begin();
+  tft.begin(1000000);  // slow speed
 }
 
 void loop() {
