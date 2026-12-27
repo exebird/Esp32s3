@@ -10,7 +10,7 @@ jobs:
       - run: |
           curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | sudo BINDIR=/usr/local/bin sh
           arduino-cli core install esp32:esp32 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
-          arduino-cli lib install "Adafruit ILI9341" "XPT2046_Touchscreen"
+          arduino-cli lib install "Adafruit ILI9341" "XPT2046_Touchscreen" "AccelStepper"
           arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc --output-dir out pen
           cp out/pen.ino.merged.bin birdpen.bin
           cp out/pen.ino.bin wifi.bin
