@@ -20,8 +20,10 @@ void loop() {
     oled.clearDisplay();
     oled.setTextColor(SSD1306_WHITE);
     oled.setTextSize(2);
-    oled.setCursor(4, 24);
-    oled.print("Hello Bird");
+    oled.setCursor(22, 14);
+    oled.print("Testing");
+    oled.setCursor(22, 36);
+    oled.print("Printer");
     oled.display();
     Serial.println("OK: screen found");
   } else if (answers(21, 47)) {
