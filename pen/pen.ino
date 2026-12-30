@@ -1,22 +1,33 @@
-#include <AccelStepper.h>
+#include <Wire.h>
+#include <Adafruit_SSD1306.h>
 
-const int STEP = 21, DIR = 47, EN = 48, UP = 35, DOWN = 36;
-AccelStepper motor(AccelStepper::DRIVER, STEP, DIR);
+Adafruit_SSD1306 oled(128, 64, &Wire, -1);
+
+bool answers(int sda, int scl) {
+  Wire.end();
+  Wire.begin(sda, scl);
+  Wire.beginTransmission(0x3C);
+  return Wire.endTransmission() == 0;
+}
 
 void setup() {
-  pinMode(EN, OUTPUT);
-  pinMode(UP, INPUT_PULLUP);
-  pinMode(DOWN, INPUT_PULLUP);
-  digitalWrite(EN, LOW);    // holds position
-  motor.setMaxSpeed(600);
-  motor.setAcceleration(800);
+  Serial.begin(115200);
 }
 
 void loop() {
-  bool up = digitalRead(UP) == LOW;
-  bool down = digitalRead(DOWN) == LOW;
-  if (up && !down) motor.moveTo(motor.currentPosition() + 200);
-  else if (down && !up) motor.moveTo(motor.currentPosition() - 200);
-  else motor.stop();
-  motor.run();
+  if (answers(47, 21)) {
+    oled.begin(SSD1306_SWITCHCAPVCC, 0x3C, true, false);
+    oled.clearDisplay();
+    oled.setTextColor(SSD1306_WHITE);
+    oled.setTextSize(2);
+    oled.setCursor(4, 24);
+    oled.print("Hello Bird");
+    oled.display();
+    Serial.println("OK: screen found");
+  } else if (answers(21, 47)) {
+    Serial.println("SWAPPED: exchange SDA and SCL");
+  } else {
+    Serial.println("NOT FOUND: check VCC, GND, SDA, SCL");
+  }
+  delay(1000);
 }
